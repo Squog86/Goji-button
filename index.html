@@ -90,4 +90,147 @@
       80% {
         opacity: 1;
         transform: scale(1) translateY(0);
-        filter: drop-shadow(0 0 18
+        filter: drop-shadow(0 0 18px rgba(0, 170, 255, 0.65));
+      }
+      100% {
+        opacity: 0;
+        transform: scale(0.85) translateY(20px);
+        filter: drop-shadow(0 0 0 rgba(0, 229, 255, 0));
+      }
+    }
+
+    /* Glowing blue atomic breath beam */
+    .breath-beam {
+      position: absolute;
+      top: 34%;
+      right: 78%;
+      width: 0;
+      height: 22px;
+      border-radius: 999px;
+      background: linear-gradient(
+        to left,
+        #0066ff 0%,
+        #00e5ff 55%,
+        #ffffff 100%
+      );
+      box-shadow:
+        0 0 16px #00e5ff,
+        0 0 36px #00b0ff,
+        0 0 60px #0066ff;
+      transform-origin: right center;
+      opacity: 0;
+    }
+
+    .breath-beam.fire {
+      animation: fireBeam 1.0s ease-out forwards;
+    }
+
+    @keyframes fireBeam {
+      0% {
+        width: 0;
+        opacity: 0;
+        transform: scaleY(0.4);
+      }
+      15% {
+        width: 55vw;
+        opacity: 1;
+        transform: scaleY(1.2);
+      }
+      45% {
+        width: 65vw;
+        opacity: 0.95;
+        transform: scaleY(0.95);
+      }
+      100% {
+        width: 70vw;
+        opacity: 0;
+        transform: scaleY(0.2);
+      }
+    }
+
+    /* Image button using Chudziller.png */
+    button#roarBtn {
+      position: relative;
+      z-index: 3;
+      padding: 0;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      outline: none;
+      transition: transform 0.1s ease, filter 0.15s ease;
+      filter: drop-shadow(0 0 14px rgba(0, 212, 255, 0.55));
+    }
+
+    button#roarBtn img {
+      display: block;
+      width: 180px;
+      max-width: 55vw;
+      height: auto;
+      pointer-events: none;
+    }
+
+    button#roarBtn:hover {
+      transform: scale(1.06);
+      filter: drop-shadow(0 0 26px rgba(0, 229, 255, 0.95));
+    }
+
+    button#roarBtn:active {
+      transform: scale(0.94);
+      filter: drop-shadow(0 0 36px rgba(0, 229, 255, 1));
+    }
+
+    .shake {
+      animation: shake 0.45s ease;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translate(0, 0); }
+      15% { transform: translate(-8px, 4px); }
+      30% { transform: translate(8px, -5px); }
+      45% { transform: translate(-7px, -4px); }
+      60% { transform: translate(7px, 4px); }
+      75% { transform: translate(-4px, 2px); }
+    }
+  </style>
+</head>
+<body>
+  <div class="flash" id="flash"></div>
+
+  <div class="popup-wrap">
+    <div class="breath-beam" id="breathBeam"></div>
+    <img src="Chudzilla.png" alt="Godzilla plushie" class="godzilla-img" id="godzillaImg" />
+  </div>
+
+  <button id="roarBtn" aria-label="Trigger Godzilla roar">
+    <img src="Chudziller.png" alt="Press for roar" />
+  </button>
+
+  <audio id="roarAudio" src="skreeonk.mp3" preload="auto"></audio>
+
+  <script>
+    const btn = document.getElementById("roarBtn");
+    const audio = document.getElementById("roarAudio");
+    const img = document.getElementById("godzillaImg");
+    const beam = document.getElementById("breathBeam");
+    const flash = document.getElementById("flash");
+
+    function restartAnimation(el, className) {
+      el.classList.remove(className);
+      void el.offsetWidth;
+      el.classList.add(className);
+    }
+
+    btn.addEventListener("click", () => {
+      audio.currentTime = 0;
+      audio.play().catch((err) => {
+        console.error("Audio playback failed:", err);
+      });
+
+      restartAnimation(img, "pop");
+      restartAnimation(beam, "fire");
+      restartAnimation(flash, "active");
+      restartAnimation(document.body, "shake");
+    });
+  </script>
+</body>
+</html>
