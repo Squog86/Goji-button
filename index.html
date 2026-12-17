@@ -3,12 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Goji Button</title>
+  <title>Godzilla Button</title>
   <style>
-    * {
-      box-sizing: border-box;
-    }
-
+    * { box-sizing: border-box; }
     body {
       margin: 0;
       min-height: 100vh;
@@ -18,35 +15,21 @@
       justify-content: center;
       align-items: center;
       background: radial-gradient(circle at center, #0d1b2a 0%, #05080f 75%);
-      font-family: Arial, sans-serif;
     }
-
-    /* Full-screen atomic flash (never blocks clicks) */
     .flash {
       position: fixed;
       inset: 0;
       pointer-events: none;
       opacity: 0;
-      background: radial-gradient(
-        circle at 50% 45%,
-        rgba(0, 229, 255, 0.55) 0%,
-        rgba(0, 120, 255, 0.25) 45%,
-        transparent 75%
-      );
+      background: radial-gradient(circle at 50% 45%, rgba(0,229,255,0.55) 0%, rgba(0,120,255,0.25) 45%, transparent 75%);
       z-index: 1;
     }
-
-    .flash.active {
-      animation: atomicFlash 0.9s ease-out;
-    }
-
+    .flash.active { animation: atomicFlash 0.9s ease-out; }
     @keyframes atomicFlash {
       0% { opacity: 0; }
       12% { opacity: 1; }
       100% { opacity: 0; }
     }
-
-    /* Popup plushie container */
     .popup-wrap {
       position: relative;
       display: flex;
@@ -57,7 +40,6 @@
       z-index: 2;
       pointer-events: none;
     }
-
     .godzilla-img {
       width: 240px;
       max-width: 70vw;
@@ -65,13 +47,95 @@
       opacity: 0;
       transform: scale(0.3) translateY(60px);
     }
+    .godzilla-img.pop { animation: popUp 1.3s cubic-bezier(0.18,0.89,0.32,1.28) forwards; }
+    @keyframes popUp {
+      0% { opacity: 0; transform: scale(0.3) translateY(60px); filter: drop-shadow(0 0 10px rgba(0,229,255,0.4)); }
+      18% { opacity: 1; transform: scale(1.08) translateY(-10px); filter: drop-shadow(0 0 28px rgba(0,229,255,0.95)); }
+      35%, 80% { opacity: 1; transform: scale(1) translateY(0); filter: drop-shadow(0 0 20px rgba(0,212,255,0.8)); }
+      100% { opacity: 0; transform: scale(0.85) translateY(20px); filter: drop-shadow(0 0 0 rgba(0,229,255,0)); }
+    }
+    .breath-beam {
+      position: absolute;
+      top: 34%;
+      right: 78%;
+      width: 0;
+      height: 22px;
+      border-radius: 999px;
+      background: linear-gradient(to left, #0066ff 0%, #00e5ff 55%, #ffffff 100%);
+      box-shadow: 0 0 16px #00e5ff, 0 0 36px #00b0ff, 0 0 60px #0066ff;
+      transform-origin: right center;
+      opacity: 0;
+    }
+    .breath-beam.fire { animation: fireBeam 1s ease-out forwards; }
+    @keyframes fireBeam {
+      0% { width: 0; opacity: 0; transform: scaleY(0.4); }
+      15% { width: 55vw; opacity: 1; transform: scaleY(1.2); }
+      45% { width: 65vw; opacity: 0.95; transform: scaleY(0.95); }
+      100% { width: 70vw; opacity: 0; transform: scaleY(0.2); }
+    }
+    #roarBtn {
+      position: relative;
+      z-index: 10;
+      padding: 0;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      outline: none;
+      filter: drop-shadow(0 0 14px rgba(0,212,255,0.6));
+    }
+    #roarBtn img {
+      display: block;
+      width: 200px;
+      max-width: 60vw;
+      height: auto;
+    }
+    #roarBtn:active { transform: scale(0.93); }
+    .shake { animation: shake 0.45s ease; }
+    @keyframes shake {
+      0%, 100% { transform: translate(0, 0); }
+      20% { transform: translate(-8px, 4px); }
+      40% { transform: translate(8px, -5px); }
+      60% { transform: translate(-6px, -4px); }
+      80% { transform: translate(6px, 4px); }
+    }
+  </style>
+</head>
+<body>
+  <div class="flash" id="flash"></div>
 
-    .godzilla-img.pop {
-      animation: popUp 1.3s cubic-bezier(0.18, 0.89, 0.32, 1.28) forwards;
+  <div class="popup-wrap">
+    <div class="breath-beam" id="breathBeam"></div>
+    <img src="Chudzilla.png" alt="Godzilla plushie" class="godzilla-img" id="godzillaImg" />
+  </div>
+
+  <button id="roarBtn" type="button">
+    <img src="Chudziller.png" alt="Press for roar" />
+  </button>
+
+  <audio id="roarAudio" src="skreeonk.mp3" preload="auto"></audio>
+
+  <script>
+    const btn = document.getElementById("roarBtn");
+    const audio = document.getElementById("roarAudio");
+    const img = document.getElementById("godzillaImg");
+    const beam = document.getElementById("breathBeam");
+    const flash = document.getElementById("flash");
+
+    function restart(el, cls) {
+      el.classList.remove(cls);
+      void el.offsetWidth;
+      el.classList.add(cls);
     }
 
-    @keyframes popUp {
-      0% {
-        opacity: 0;
-        transform: scale(0.3) translateY(60px);
-        filter: drop-shadow(0 0 10px rgba(0
+    btn.addEventListener("click", () => {
+      audio.pause();
+      audio.currentTime = 0;
+      audio.play().catch(console.error);
+      restart(img, "pop");
+      restart(beam, "fire");
+      restart(flash, "active");
+      restart(document.body, "shake");
+    });
+  </script>
+</body>
+</html>
