@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Godzilla Button</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: radial-gradient(circle at center, #0d1b2a 0%, #05080f 75%);
+      font-family: Arial, sans-serif;
+    }
+
+    /* Full-screen atomic flash */
+    .flash {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      background: radial-gradient(
+        circle at 50% 45%,
+        rgba(0, 229, 255, 0.55) 0%,
+        rgba(0, 120, 255, 0.25) 45%,
+        transparent 75%
+      );
+      z-index: 1;
+    }
+
+    .flash.active {
+      animation: atomicFlash 0.9s ease-out;
+    }
+
+    @keyframes atomicFlash {
+      0% { opacity: 0; }
+      12% { opacity: 1; }
+      100% { opacity: 0; }
+    }
+
+    /* Popup plushie container */
+    .popup-wrap {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 280px;
+      margin-bottom: 24px;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .godzilla-img {
+      width: 240px;
+      max-width: 70vw;
+      border-radius: 20px;
+      opacity: 0;
+      transform: scale(0.3) translateY(60px);
+      /* Helps blend the white background smoothly into the blue glow */
+      filter: drop-shadow(0 0 0 rgba(0, 229, 255, 0));
+    }
+
+    .godzilla-img.pop {
+      animation: popUp 1.3s cubic-bezier(0.18, 0.89, 0.32, 1.28) forwards;
+    }
+
+    @keyframes popUp {
+      0% {
+        opacity: 0;
+        transform: scale(0.3) translateY(60px);
+        filter: drop-shadow(0 0 10px rgba(0, 229, 255, 0.4));
+      }
+      18% {
+        opacity: 1;
+        transform: scale(1.08) translateY(-10px);
+        filter: drop-shadow(0 0 28px rgba(0, 229, 255, 0.95));
+      }
+      35% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+        filter: drop-shadow(0 0 22px rgba(0, 212, 255, 0.85));
+      }
+      80% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+        filter: drop-shadow(0 0 18px rgba(0, 170, 255, 0.65));
+      }
+      100% {
+        opacity: 0;
+        transform: scale(0.85) translateY(20px);
+        filter: drop-shadow(0 0 0 rgba(0, 229, 255, 0));
+      }
+    }
+
+    /* Glowing blue atomic breath beam shooting left from the mouth area */
+    .breath-beam {
+      position: absolute;
+      top: 34%;
+      right: 78%;
+      width: 0;
+      height: 22px;
+      border-radius: 999px;
+      background: linear-gradient(
+        to left,
+        #0066ff 0%,
+        #00e5ff 55%,
+        #ffffff 100%
+      );
+      box-shadow:
+        0 0 16px #00e5ff,
+        0 0 36px #00b0ff,
+        0 0 60px #0066ff;
+      transform-origin: right center;
+      opacity: 0;
+    }
+
+    .breath-beam.fire {
+      animation: fireBeam 1.0s ease-out forwards;
+    }
+
+    @keyframes fireBeam {
+      0% {
+        width: 0;
+        opacity: 0;
+        transform: scaleY(0.4);
+      }
+      15% {
+        width: 55vw;
+        opacity: 1;
+        transform: scaleY(1.2);
+      }
+      45% {
+        width: 65vw;
+        opacity: 0.95;
+        transform: scaleY(0.95);
+      }
+      100% {
+        width: 70vw;
+        opacity: 0;
+        transform: scaleY(0.2);
+      }
+    }
+
+    /* Glowing atomic button */
+    button {
+      position: relative;
+      z-index: 3;
+      padding: 22px 52px;
+      font-size: 2rem;
+      font-weight: bold;
+      letter-spacing: 2px;
+      color: #e8fcff;
+      background: linear-gradient(135deg, #0077b6, #00b4d8);
+      border: 3px solid #90e0ef;
+      border-radius: 16px;
+      cursor: pointer;
+      box-shadow:
+        0 8px 0 #023e8a,
+        0 0 22px rgba(0, 212, 255, 0.65);
+      transition: transform 0.08s, box-shadow 0.08s;
+    }
+
+    button:hover {
+      box-shadow:
+        0 8px 0 #023e8a,
+        0 0 34px rgba(0, 229, 255, 0.95);
+    }
+
+    button:active {
+      transform: translateY(6px);
+      box-shadow:
+        0 2px 0 #023e8a,
+        0 0 42px rgba(0, 229, 255, 1);
+    }
+
+    .shake {
+      animation: shake 0.45s ease;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translate(0, 0); }
+      15% { transform: translate(-8px, 4px); }
+      30% { transform: translate(8px, -5px); }
+      45% { transform: translate(-7px, -4px); }
+      60% { transform: translate(7px, 4px); }
+      75% { transform: translate(-4px, 2px); }
+    }
+  </style>
+</head>
+<body>
+  <div class="flash" id="flash"></div>
+
+  <div class="popup-wrap">
+    <div class="breath-beam" id="breathBeam"></div>
+    <img src="godzilla.jpg" alt="Godzilla plushie" class="godzilla-img" id="godzillaImg" />
+  </div>
+
+  <button id="roarBtn">ROAR!</button>
+  <audio id="roarAudio" src="godzilla.mp3" preload="auto"></audio>
+
+  <script>
+    const btn = document.getElementById("roarBtn");
+    const audio = document.getElementById("roarAudio");
+    const img = document.getElementById("godzillaImg");
+    const beam = document.getElementById("breathBeam");
+    const flash = document.getElementById("flash");
+
+    function restartAnimation(el, className) {
+      el.classList.remove(className);
+      void el.offsetWidth;
+      el.classList.add(className);
+    }
+
+    btn.addEventListener("click", () => {
+      // Replay roar audio immediately
+      audio.currentTime = 0;
+      audio.play().catch((err) => {
+        console.error("Audio playback failed:", err);
+      });
+
+      // Trigger popup, atomic breath beam, flash, and screen shake
+      restartAnimation(img, "pop");
+      restartAnimation(beam, "fire");
+      restartAnimation(flash, "active");
+      restartAnimation(document.body, "shake");
+    });
+  </script>
+</body>
+</html>
